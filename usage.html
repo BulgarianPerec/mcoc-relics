@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Статистика справочника МБЧ</title>
+</head><body>
+<script>
+(()=>{
+ 'use strict'
+ const id=116466223
+ const url='https://bulgarianperec.github.io/mcoc-relics/'
+ if(!id||parent===window||location.href!==url+'usage.html'||document.referrer)return
+ // No page URL, Telegram payload, query, form fields or roster traverse this channel.
+ const actions=new Set(['hero_open','relic_open','screens_added','plan_ready','swap_mode','plan_pdf','plan_txt','guide_pdf','feedback_click','support_click'])
+ const origin=location.origin
+ let started=false
+ window.addEventListener('message',e=>{
+  if(e.source!==parent||e.origin!==origin||typeof e.data!=='string')return
+  const code=e.data
+  if(!started){
+   if(code!=='visit_site'&&code!=='visit_telegram')return
+   started=true
+   window.ym=function(){if(ym.a.length<96)ym.a.push(arguments)}
+   ym.a=[];ym.l=Date.now()
+   const tag=document.createElement('script')
+   tag.async=true
+   tag.referrerPolicy='no-referrer'
+   tag.src='https://mc.yandex.ru/metrika/tag.js?id='+id
+   tag.onerror=()=>{window.ym=()=>{}}
+   const platform=code==='visit_site'?'Сайт':'Telegram'
+   ym(id,'init',{url,referrer:'',params:{'Площадка':platform},accurateTrackBounce:true,webvisor:false,
+     clickmap:false,trackLinks:false,trackHash:false,sendTitle:false,disableYtm:true,ecommerce:false})
+   ym(id,'reachGoal',code)
+   document.head.appendChild(tag)
+  }else if(actions.has(code)){
+   try{ym(id,'reachGoal',code)}catch{}
+  }
+ })
+ parent.postMessage('usage.ready',origin)
+})()
+</script>
+</body></html>
